@@ -13,24 +13,89 @@ em conformidade com os princípios definidos em
 
 ```
 SDD_ERP_SAMPLE/
-├── memory/
-│   └── constitution.md          # princípios inegociáveis do projeto
-├── specs/                       # uma pasta por domínio funcional
+├── LICENSE
+├── README.md
+├── Especificação Funcional e Técnica — SDD ERP Sample.md         # documento fonte original (v1.0)
+├── Especificação Funcional e Técnica — SDD ERP Sample (v1.1).md  # revisão (Azure Blob Storage)
+│
+├── memory/                          # princípios e decisões inegociáveis do projeto
+│   ├── constitution.md
+│   ├── constitution_update_checklist.md
+│   ├── decisions.md
+│   └── glossary.md
+│
+├── specs/                           # uma pasta por domínio funcional (spec + plan + tasks)
 │   ├── 001-autenticacao/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   ├── 002-usuarios/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   ├── 003-categorias/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   ├── 004-sku/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   ├── 005-produtos-cadastro-manual/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   ├── 006-produtos-cadastro-ia/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   ├── 007-imagens/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   ├── 008-auditoria/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
 │   └── 009-dashboard/
-├── backend/                     # API Fastify + TypeScript + MongoDB
+│       ├── spec.md
+│       ├── plan.md
+│       └── tasks.md
+│
+├── backend/                         # API Fastify + TypeScript + MongoDB
+│   ├── .env.example
+│   ├── package.json
+│   ├── tsconfig.json
 │   └── src/
-├── frontend/                    # React + Vite 8 + TypeScript
+│       ├── server.ts
+│       ├── database/                # conexão e client MongoDB
+│       ├── middleware/               # auth, error handling, etc.
+│       ├── modules/                  # módulos de domínio (feature-first)
+│       ├── plugins/                  # plugins Fastify (cors, cookie, multipart, rate-limit...)
+│       ├── repositories/             # acesso a dados (MongoDB)
+│       ├── routes/                   # definição de rotas HTTP
+│       ├── schemas/                  # validação Zod (request/response)
+│       └── services/                 # regras de negócio
+│
+├── frontend/                        # React + Vite + TypeScript (backoffice + e-commerce)
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
 │   └── src/
-├── shared/                      # schemas/types Zod compartilhados entre front e back
-└── Especificação Funcional e Técnica — SDD ERP Sample.md   # documento fonte original
+│       ├── app/                      # App.tsx, main.tsx, providers, roteamento raiz
+│       ├── components/               # componentes de UI reutilizáveis
+│       ├── features/                 # módulos de feature (feature-first)
+│       ├── hooks/                    # hooks compartilhados
+│       ├── layouts/                  # layouts de página (backoffice, e-commerce)
+│       ├── pages/                    # páginas/rotas
+│       ├── schemas/                  # validação Zod (formulários)
+│       ├── services/                 # chamadas HTTP / integração com a API
+│       └── types/                    # tipos TypeScript compartilhados no front
+│
+└── shared/                          # schemas/types Zod compartilhados entre front e back
+    ├── schemas/
+    └── types/
 ```
 
 ## Ordem de leitura recomendada
