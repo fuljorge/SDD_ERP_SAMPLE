@@ -1,6 +1,6 @@
 # SDD ERP Sample
 
-Projeto de exemplo (sample) demonstrando a metodologia **spec-driven design**: um ERP para
+Projeto de exemplo (sample) demonstrando a metodologia **spec-driven Development**: um ERP para
 um brechó fictício — e-commerce + backoffice administrativo + cadastro de produtos assistido
 por IA.
 
